@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Bank Queue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Admin Dashboard</h1>
+            <a href="{{ url_for('admin_logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+        
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Statistics -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>{{ stats.total }}</h3>
+                <p>Total Waiting</p>
+            </div>
+            <div class="stat-box emergency">
+                <h3>{{ stats.emergency }}</h3>
+                <p>Emergency</p>
+            </div>
+            <div class="stat-box vip">
+                <h3>{{ stats.vip }}</h3>
+                <p>VIP</p>
+            </div>
+            <div class="stat-box normal">
+                <h3>{{ stats.normal }}</h3>
+                <p>Normal</p>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="actions">
+            <a href="{{ url_for('add_customer') }}" class="btn btn-success">➕ Add Customer</a>
+            <a href="{{ url_for('serve_next') }}" class="btn btn-primary">✅ Serve Next</a>
+            <a href="{{ url_for('search_customer_route') }}" class="btn btn-info">🔍 Search Customer</a>
+            <a href="{{ url_for('view_statistics') }}" class="btn btn-secondary">📊 View Statistics</a>
+            <a href="{{ url_for('view_all_customers') }}" class="btn btn-secondary">📋 All Customers</a>
+            <a href="{{ url_for('clear_served') }}" class="btn btn-warning" 
+               onclick="return confirm('Clear all served customers?')">🗑️ Clear Served</a>
+        </div>
+        
+        <!-- Service Counters -->
+        <h2>Service Counters</h2>
+        <div class="counters-grid">
+            {% for counter in counters %}
+            <div class="counter-box counter-{{ counter.status }}">
+                <div class="counter-number">Counter {{ counter.counter_number }}</div>
+                <div class="counter-status">
+                    {% if counter.status == 'busy' %}
+                        <span class="status-badge busy">🔴 BUSY</span>
+                        <p class="customer-name">{{ counter.customer_name }}</p>
+                        <span class="badge badge-{{ counter.priority_type.lower() }}">{{ counter.priority_type }}</span>
+                        <a href="{{ url_for('admin_free_counter', counter_number=counter.counter_number) }}" 
+                           class="btn btn-sm btn-success" style="margin-top: 10px;">
+                            ✅ Free Counter
+                        </a>
+                    {% else %}
+                        <span class="status-badge available">🟢 AVAILABLE</span>
+                        <p class="waiting-text">Ready for next customer</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Served Customer Statistics -->
+        <h2>Served Customers Statistics</h2>
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>{{ served_stats.Total }}</h3>
+                <p>Total Served</p>
+            </div>
+            <div class="stat-box emergency">
+                <h3>{{ served_stats.Emergency }}</h3>
+                <p>Emergency Served</p>
+            </div>
+            <div class="stat-box vip">
+                <h3>{{ served_stats.VIP }}</h3>
+                <p>VIP Served</p>
+            </div>
+            <div class="stat-box normal">
+                <h3>{{ served_stats.Normal }}</h3>
+                <p>Normal Served</p>
+            </div>
+        </div>
+        
+        <!-- Queue Table -->
+        <h2>Current Queue</h2>
+        {% if queue %}
+        <table class="queue-table">
+            <thead>
+                <tr>
+                    <th>Position</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Priority</th>
+                    <th>Joined At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in queue %}
+                <tr class="priority-{{ customer.priority_type.lower() }}">
+                    <td><strong>{{ customer.position }}</strong></td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>
+                        <span class="badge badge-{{ customer.priority_type.lower() }}">
+                            {{ customer.priority_type }}
+                        </span>
+                    </td>
+                    <td>{{ customer.created_at }}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('change_customer_priority', customer_id=customer.id) }}" style="display: inline;">
+                            <select name="new_priority" class="priority-select">
+                                <option value="Normal" {% if customer.priority_type == 'Normal' %}selected{% endif %}>Normal</option>
+                                <option value="VIP" {% if customer.priority_type == 'VIP' %}selected{% endif %}>VIP</option>
+                                <option value="Emergency" {% if customer.priority_type == 'Emergency' %}selected{% endif %}>Emergency</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm">Change</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-message">No customers in queue</p>
+        {% endif %}
+    </div>
+</body>
+</html>

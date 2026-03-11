@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Customers - Bank Queue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 All Customers</h1>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+        
+        <p style="color: #868e96; margin: 20px 0;">
+            This page shows all customers in the database (both waiting and served). 
+            Use this to find customer IDs for searching.
+        </p>
+        
+        {% if customers %}
+        <table class="queue-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Phone</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Counter</th>
+                    <th>Created At</th>
+                    <th>Served At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr class="priority-{{ customer.priority_type.lower() }}">
+                    <td><strong>{{ customer.id }}</strong></td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>
+                        <span class="badge badge-{{ customer.priority_type.lower() }}">
+                            {{ customer.priority_type }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if customer.status == 'waiting' %}
+                            <span style="color: #51cf66; font-weight: bold;">⏳ Waiting</span>
+                        {% else %}
+                            <span style="color: #868e96; font-weight: bold;">✅ Served</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if customer.counter_number %}
+                            Counter {{ customer.counter_number }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>{{ customer.created_at }}</td>
+                    <td>
+                        {% if customer.served_at %}
+                            {{ customer.served_at }}
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="empty-message">No customers in database yet</p>
+        {% endif %}
+        
+        <div style="margin-top: 30px; padding: 20px; background: #e7f5ff; border-left: 4px solid #667eea; border-radius: 5px;">
+            <h3 style="color: #667eea; margin-bottom: 10px;">💡 How to Use Search:</h3>
+            <ul style="color: #333; line-height: 1.8;">
+                <li>Find the customer ID from the table above</li>
+                <li>Go to Search Customer page</li>
+                <li>Enter the ID number (e.g., "2", "5", "10")</li>
+                <li>Or enter customer name (e.g., "John")</li>
+                <li>Search will show their current status and position (if waiting)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

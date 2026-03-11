@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Customer - Bank Queue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Search Customer</h1>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+        
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- Search Form -->
+        <div class="search-box">
+            <form method="POST" action="{{ url_for('search_customer_route') }}">
+                <div class="search-input-group">
+                    <input type="text" 
+                           name="search_term" 
+                           placeholder="Enter Customer ID or Name..." 
+                           value="{{ search_term if search_term else '' }}"
+                           required>
+                    <button type="submit" class="btn btn-primary">🔍 Search</button>
+                </div>
+            </form>
+            <p class="hint">You can search by Customer ID (number) or Customer Name (text)</p>
+            <p class="hint">💡 Tip: Search shows both waiting and served customers</p>
+        </div>
+        
+        <!-- Search Results -->
+        {% if search_results %}
+        <div class="search-results">
+            <h2>Search Results ({{ search_results|length }} found)</h2>
+            
+            {% for customer in search_results %}
+            <div class="search-result-item priority-{{ customer.priority_type.lower() }} status-{{ customer.status }}">
+                {% if customer.status == 'waiting' %}
+                <div class="result-position">
+                    <span class="position-badge">Position {{ customer.position }}</span>
+                </div>
+                {% else %}
+                <div class="result-position">
+                    <span class="position-badge served-badge">SERVED</span>
+                </div>
+                {% endif %}
+                
+                <div class="result-info">
+                    <h3>{{ customer.name }}</h3>
+                    <p><strong>ID:</strong> {{ customer.id }}</p>
+                    <p><strong>Phone:</strong> {{ customer.phone }}</p>
+                    <p><strong>Priority:</strong> 
+                        <span class="badge badge-{{ customer.priority_type.lower() }}">
+                            {{ customer.priority_type }}
+                        </span>
+                    </p>
+                    <p><strong>Status:</strong> 
+                        {% if customer.status == 'waiting' %}
+                            <span style="color: #51cf66; font-weight: bold;">⏳ WAITING</span>
+                        {% else %}
+                            <span style="color: #868e96; font-weight: bold;">✅ SERVED</span>
+                        {% endif %}
+                    </p>
+                    <p><strong>Joined Queue:</strong> {{ customer.created_at }}</p>
+                    
+                    {% if customer.status == 'served' %}
+                        {% if customer.counter_number %}
+                        <p><strong>Served at:</strong> Counter {{ customer.counter_number }}</p>
+                        {% endif %}
+                        {% if customer.served_at %}
+                        <p><strong>Served time:</strong> {{ customer.served_at }}</p>
+                        {% endif %}
+                    {% endif %}
+                    
+                    {% if customer.status == 'waiting' %}
+                    <p class="queue-info">
+                        {% if customer.position == 1 %}
+                            ⚡ This customer is NEXT to be served!
+                        {% elif customer.position <= 3 %}
+                            🔜 This customer will be served soon
+                        {% else %}
+                            ⏳ Waiting in queue ({{ customer.position - 1 }} customers ahead)
+                        {% endif %}
+                    </p>
+                    {% else %}
+                    <p class="queue-info" style="background: #f1f3f5; border-left-color: #868e96;">
+                        ✅ This customer has already been served and is no longer in the queue
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <h3>Current Queue Overview</h3>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h3>{{ stats.total }}</h3>
+                    <p>Total Waiting</p>
+                </div>
+                <div class="stat-box emergency">
+                    <h3>{{ stats.emergency }}</h3>
+                    <p>Emergency</p>
+                </div>
+                <div class="stat-box vip">
+                    <h3>{{ stats.vip }}</h3>
+                    <p>VIP</p>
+                </div>
+                <div class="stat-box normal">
+                    <h3>{{ stats.normal }}</h3>
+                    <p>Normal</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

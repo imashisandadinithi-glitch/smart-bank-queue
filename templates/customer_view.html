@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer View - Bank Queue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 Bank Queue Status</h1>
+            <button onclick="refreshPage()" class="btn btn-primary">🔄 Refresh</button>
+        </div>
+        
+        <!-- NOW SERVING / NEXT CUSTOMER DISPLAY -->
+        {% if next_customer %}
+        <div class="now-serving-banner">
+            <div class="now-serving-content">
+                <div class="now-serving-label">
+                    <span class="blinking">🔔</span> NOW SERVING
+                </div>
+                <div class="next-customer-info">
+                    <div class="customer-name-display">{{ next_customer.name }}</div>
+                    <div class="priority-badge-large badge-{{ next_customer.priority_type.lower() }}">
+                        {{ next_customer.priority_type }}
+                    </div>
+                </div>
+                <div class="next-customer-message">
+                    Please proceed to the counter
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="now-serving-banner empty-banner">
+            <div class="now-serving-content">
+                <div class="now-serving-label">
+                    🏦 COUNTER STATUS
+                </div>
+                <div class="next-customer-message" style="font-size: 24px; color: #51cf66;">
+                    ✅ No customers waiting - All counters available
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Statistics -->
+        <div class="stats-container">
+            <div class="stat-box">
+                <h3>{{ stats.total }}</h3>
+                <p>People Waiting</p>
+            </div>
+            <div class="stat-box emergency">
+                <h3>{{ stats.emergency }}</h3>
+                <p>Emergency</p>
+            </div>
+            <div class="stat-box vip">
+                <h3>{{ stats.vip }}</h3>
+                <p>VIP</p>
+            </div>
+            <div class="stat-box normal">
+                <h3>{{ stats.normal }}</h3>
+                <p>Normal</p>
+            </div>
+        </div>
+        
+        <!-- Currently Being Served -->
+        {% if busy_counters %}
+        <div class="currently-served-section">
+            <h2>🏪 Currently Being Served at Counters</h2>
+            <div class="being-served-grid">
+                {% for counter in busy_counters %}
+                <div class="being-served-card">
+                    <div class="counter-label">Counter {{ counter.counter_number }}</div>
+                    <div class="serving-customer-name">{{ counter.customer_name }}</div>
+                    <span class="badge badge-{{ counter.priority_type.lower() }}">
+                        {{ counter.priority_type }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Queue Display -->
+        <h2>Current Queue</h2>
+        {% if queue %}
+        <div class="queue-list">
+            {% for customer in queue %}
+            <div class="queue-item priority-{{ customer.priority_type.lower() }}">
+                <div class="position-number">{{ customer.position }}</div>
+                <div class="customer-info">
+                    <h3>{{ customer.name }}</h3>
+                    <p>Phone: {{ customer.phone }}</p>
+                    <span class="badge badge-{{ customer.priority_type.lower() }}">
+                        {{ customer.priority_type }}
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-message">✅ No customers in queue</p>
+        {% endif %}
+        
+        <p class="info-text">
+            ℹ️ Queue is served in priority order: Emergency → VIP → Normal
+        </p>
+    </div>
+</body>
+</html>

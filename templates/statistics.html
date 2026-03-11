@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - Bank Queue System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Queue Statistics</h1>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+        
+        <!-- Served Customers Statistics -->
+        <section class="stats-section">
+            <h2>📈 Served Customers Statistics</h2>
+            <div class="stats-container">
+                <div class="stat-box stat-large">
+                    <h3>{{ served_stats.Total }}</h3>
+                    <p>Total Customers Served</p>
+                </div>
+                <div class="stat-box emergency">
+                    <h3>{{ served_stats.Emergency }}</h3>
+                    <p>Emergency Served</p>
+                    {% if served_stats.Total > 0 %}
+                    <small>{{ "%.1f"|format((served_stats.Emergency / served_stats.Total) * 100) }}%</small>
+                    {% endif %}
+                </div>
+                <div class="stat-box vip">
+                    <h3>{{ served_stats.VIP }}</h3>
+                    <p>VIP Served</p>
+                    {% if served_stats.Total > 0 %}
+                    <small>{{ "%.1f"|format((served_stats.VIP / served_stats.Total) * 100) }}%</small>
+                    {% endif %}
+                </div>
+                <div class="stat-box normal">
+                    <h3>{{ served_stats.Normal }}</h3>
+                    <p>Normal Served</p>
+                    {% if served_stats.Total > 0 %}
+                    <small>{{ "%.1f"|format((served_stats.Normal / served_stats.Total) * 100) }}%</small>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+        
+        <!-- Currently Waiting Statistics -->
+        <section class="stats-section">
+            <h2>⏳ Currently Waiting in Queue</h2>
+            <div class="stats-container">
+                <div class="stat-box stat-large">
+                    <h3>{{ queue_stats.total }}</h3>
+                    <p>Total Waiting</p>
+                </div>
+                <div class="stat-box emergency">
+                    <h3>{{ queue_stats.emergency }}</h3>
+                    <p>Emergency Waiting</p>
+                </div>
+                <div class="stat-box vip">
+                    <h3>{{ queue_stats.vip }}</h3>
+                    <p>VIP Waiting</p>
+                </div>
+                <div class="stat-box normal">
+                    <h3>{{ queue_stats.normal }}</h3>
+                    <p>Normal Waiting</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Service Counters Status -->
+        <section class="stats-section">
+            <h2>🏪 Service Counters Status</h2>
+            <div class="counters-stats">
+                {% set available_counters = counters|selectattr('status', 'equalto', 'available')|list|length %}
+                {% set busy_counters = counters|selectattr('status', 'equalto', 'busy')|list|length %}
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <h3>{{ counters|length }}</h3>
+                        <p>Total Counters</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #51cf66;">
+                        <h3 style="color: #51cf66;">{{ available_counters }}</h3>
+                        <p>Available</p>
+                    </div>
+                    <div class="stat-box" style="border-color: #ff6b6b;">
+                        <h3 style="color: #ff6b6b;">{{ busy_counters }}</h3>
+                        <p>Busy</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>{{ "%.0f"|format((available_counters / counters|length) * 100) }}%</h3>
+                        <p>Availability</p>
+                    </div>
+                </div>
+                
+                <div class="counters-grid" style="margin-top: 20px;">
+                    {% for counter in counters %}
+                    <div class="counter-box counter-{{ counter.status }}">
+                        <div class="counter-number">Counter {{ counter.counter_number }}</div>
+                        <div class="counter-status">
+                            {% if counter.status == 'busy' %}
+                                <span class="status-badge busy">🔴 BUSY</span>
+                                <p class="customer-name">{{ counter.customer_name }}</p>
+                                <span class="badge badge-{{ counter.priority_type.lower() }}">{{ counter.priority_type }}</span>
+                            {% else %}
+                                <span class="status-badge available">🟢 AVAILABLE</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+        
+        <!-- Summary -->
+        <section class="stats-section">
+            <h2>📋 Summary</h2>
+            <div class="summary-box">
+                <ul class="summary-list">
+                    <li><strong>Total Customers Processed:</strong> {{ served_stats.Total + queue_stats.total }}</li>
+                    <li><strong>Currently Served:</strong> {{ served_stats.Total }}</li>
+                    <li><strong>Still Waiting:</strong> {{ queue_stats.total }}</li>
+                    <li><strong>Counter Utilization:</strong> {{ busy_counters }} out of {{ counters|length }} counters in use</li>
+                    {% if served_stats.Total > 0 %}
+                    <li><strong>Most Common Priority:</strong> 
+                        {% if served_stats.Normal >= served_stats.VIP and served_stats.Normal >= served_stats.Emergency %}
+                            Normal ({{ served_stats.Normal }} customers)
+                        {% elif served_stats.VIP >= served_stats.Emergency %}
+                            VIP ({{ served_stats.VIP }} customers)
+                        {% else %}
+                            Emergency ({{ served_stats.Emergency }} customers)
+                        {% endif %}
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

@@ -1,0 +1,223 @@
+================================================================================
+          🚀 QUICK START GUIDE - SMART BANK QUEUE SYSTEM 🚀
+================================================================================
+
+                    ⚡ EASIEST WAY TO RUN THE PROJECT ⚡
+
+================================================================================
+
+📦 STEP 1: EXTRACT THE ZIP FILE
+--------------------------------
+Extract "smart-bank-queue.zip" to any location on your computer
+Example: Desktop, Documents, etc.
+
+
+================================================================================
+
+🎯 STEP 2: RUN THE PROJECT (CHOOSE YOUR METHOD)
+------------------------------------------------
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                         🪟 FOR WINDOWS USERS                             ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+1. Open the "smart-bank-queue" folder
+2. Double-click on: START_PROJECT.bat
+3. Wait a few seconds...
+4. ✨ Browser opens automatically to the home page!
+
+That's it! You're done! 🎉
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                      🍎 FOR MAC/LINUX USERS                              ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+1. Open Terminal
+2. Navigate to the project folder:
+   cd /path/to/smart-bank-queue
+3. Run the script:
+   ./START_PROJECT.sh
+4. ✨ Browser opens automatically to the home page!
+
+That's it! You're done! 🎉
+
+
+╔══════════════════════════════════════════════════════════════════════════╗
+║                    💻 MANUAL START (VS CODE)                             ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+1. Open VS Code
+2. Open the "smart-bank-queue" folder
+3. Open Terminal in VS Code (Ctrl + `)
+4. Run these commands:
+
+   pip install flask          (first time only)
+   python init_db.py          (first time only)
+   python app.py              (every time you want to start)
+
+5. ✨ Browser opens automatically!
+
+
+================================================================================
+
+🌐 WHAT YOU'LL SEE
+------------------
+
+When the browser opens, you'll see:
+
+┌─────────────────────────────────────┐
+│   🏦 Smart Bank Queue System        │
+│                                     │
+│   Welcome! Please choose:           │
+│                                     │
+│   [👥 Customer View]                │
+│   [🔐 Admin Login]                  │
+└─────────────────────────────────────┘
+
+
+================================================================================
+
+🔐 ADMIN LOGIN CREDENTIALS
+--------------------------
+
+Username: admin
+Password: admin123
+
+(Use these when you click "Admin Login")
+
+
+================================================================================
+
+✅ WHAT THE AUTO-LAUNCHER DOES FOR YOU
+--------------------------------------
+
+The START_PROJECT.bat (Windows) or START_PROJECT.sh (Mac/Linux) automatically:
+
+✓ Checks if Python is installed
+✓ Checks if Flask is installed (installs if needed)
+✓ Initializes the database (first time only)
+✓ Starts the Flask server
+✓ Opens your default browser automatically
+✓ Takes you directly to the home page
+
+
+================================================================================
+
+🎮 HOW TO USE THE SYSTEM
+------------------------
+
+CUSTOMER VIEW:
+- See current queue
+- View your position
+- See priority levels
+- Click "Refresh" to update
+
+ADMIN VIEW:
+- Add new customers
+- Serve next customer
+- Change customer priority
+- View statistics
+- Clear served customers
+
+
+================================================================================
+
+🛑 HOW TO STOP THE SERVER
+-------------------------
+
+Windows (BAT file):
+- Press Ctrl + C in the command window
+- Or simply close the window
+
+Mac/Linux (SH file):
+- Press Ctrl + C in the Terminal
+
+VS Code:
+- Press Ctrl + C in the Terminal
+
+
+================================================================================
+
+❓ TROUBLESHOOTING
+-----------------
+
+PROBLEM: Browser doesn't open automatically
+SOLUTION: Manually open browser and go to: http://127.0.0.1:5000/home
+
+PROBLEM: "Python is not recognized"
+SOLUTION: Install Python from python.org and check "Add to PATH"
+
+PROBLEM: Port 5000 already in use
+SOLUTION: Close other apps or change port in app.py (line 236):
+          app.run(debug=True, port=5001, use_reloader=False)
+
+PROBLEM: Can't double-click .bat or .sh file
+SOLUTION: 
+  Windows: Right-click → "Run as administrator"
+  Mac/Linux: Open Terminal and run: chmod +x START_PROJECT.sh
+
+
+================================================================================
+
+📁 IMPORTANT FILES
+------------------
+
+START_PROJECT.bat   - Windows launcher (double-click to run)
+START_PROJECT.sh    - Mac/Linux launcher
+app.py              - Main application (auto-opens browser)
+init_db.py          - Database setup
+README.md           - Full documentation
+INSTALLATION_GUIDE.txt - Detailed setup guide
+
+
+================================================================================
+
+🎓 FOR YOUR VIVA/PRESENTATION
+------------------------------
+
+KEY FEATURE: "Auto Browser Open"
+- When you run the project, the browser automatically opens
+- This is done using Python's webbrowser module
+- Timer waits 1.5 seconds for server to start
+- Then opens browser in a separate thread
+- User-friendly - no manual URL typing needed!
+
+CODE SNIPPET:
+```python
+import webbrowser
+import threading
+
+def open_browser():
+    webbrowser.open('http://127.0.0.1:5000/home')
+
+timer = threading.Timer(1.5, open_browser)
+timer.start()
+```
+
+
+================================================================================
+
+💡 TIPS FOR SUCCESS
+-------------------
+
+✓ Use the launcher scripts for easiest startup
+✓ Make sure Python is installed before running
+✓ Keep the command window open while using the system
+✓ Use Ctrl+C to stop the server properly
+✓ If browser doesn't open, check the console for the URL
+✓ Admin credentials: admin / admin123
+
+
+================================================================================
+
+🎉 YOU'RE ALL SET!
+------------------
+
+Just double-click the launcher and start using the system!
+
+The browser will open automatically - no manual setup needed!
+
+Good luck with your project! 🎓
+
+================================================================================

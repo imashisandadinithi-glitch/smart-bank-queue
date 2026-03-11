@@ -1,0 +1,221 @@
+================================================================================
+  SMART BANK QUEUE MANAGEMENT SYSTEM - INSTALLATION GUIDE
+================================================================================
+
+📌 PREREQUISITES
+----------------
+1. Python 3.8 or higher installed on your computer
+2. Visual Studio Code (VS Code) installed
+3. Basic knowledge of terminal/command prompt
+
+================================================================================
+
+📥 STEP-BY-STEP INSTALLATION
+----------------------------
+
+STEP 1: EXTRACT THE ZIP FILE
+-----------------------------
+1. Extract the "smart-bank-queue" folder to a location like:
+   - Windows: C:\Users\YourName\Desktop\smart-bank-queue
+   - Mac/Linux: ~/Desktop/smart-bank-queue
+
+
+STEP 2: OPEN PROJECT IN VS CODE
+--------------------------------
+1. Open Visual Studio Code
+2. Click: File → Open Folder
+3. Navigate to and select the "smart-bank-queue" folder
+4. Click "Select Folder"
+
+
+STEP 3: OPEN TERMINAL IN VS CODE
+---------------------------------
+1. In VS Code, click: Terminal → New Terminal
+   (or press Ctrl + ` on keyboard)
+2. You should see a terminal at the bottom of VS Code
+
+
+STEP 4: INSTALL FLASK
+----------------------
+In the terminal, type this command and press Enter:
+
+pip install flask
+
+Wait for the installation to complete. You should see "Successfully installed Flask"
+
+
+ALTERNATIVE: If above doesn't work, try:
+
+pip install -r requirements.txt
+
+
+STEP 5: INITIALIZE THE DATABASE
+--------------------------------
+In the terminal, type:
+
+python init_db.py
+
+You should see:
+"Initializing database..."
+"Database tables created successfully!"
+"Database initialized successfully!"
+
+
+STEP 6: RUN THE APPLICATION
+----------------------------
+In the terminal, type:
+
+python app.py
+
+You should see:
+==================================================
+🏦 Smart Bank Queue Management System
+==================================================
+Server starting...
+Visit: http://127.0.0.1:5000/home
+Admin Login: username='admin', password='admin123'
+==================================================
+
+
+STEP 7: OPEN IN BROWSER
+------------------------
+1. Open your web browser (Chrome, Firefox, Edge, etc.)
+2. Type in address bar: http://127.0.0.1:5000/home
+3. Press Enter
+
+You should see the Smart Bank Queue System home page!
+
+================================================================================
+
+🔐 LOGIN CREDENTIALS
+--------------------
+Admin Username: admin
+Admin Password: admin123
+
+================================================================================
+
+🎯 HOW TO USE THE SYSTEM
+------------------------
+
+CUSTOMER VIEW:
+1. Click "Customer View" from home page
+2. See current queue and statistics
+3. Click "Refresh" to update the view
+
+ADMIN PANEL:
+1. Click "Admin Login" from home page
+2. Enter username: admin, password: admin123
+3. Click "Login"
+4. You can now:
+   - Add customers
+   - Serve next customer
+   - Change priorities
+   - Clear served customers
+
+================================================================================
+
+🛑 TROUBLESHOOTING
+------------------
+
+PROBLEM: "pip is not recognized"
+SOLUTION: Make sure Python is installed and added to PATH.
+          Reinstall Python and check "Add Python to PATH" during installation.
+
+PROBLEM: "Flask module not found"
+SOLUTION: Run: pip install flask
+          Or try: python -m pip install flask
+
+PROBLEM: "Port 5000 already in use"
+SOLUTION: Close other applications using port 5000
+          Or change port in app.py (last line): app.run(debug=True, port=5001)
+
+PROBLEM: Database error
+SOLUTION: Delete "bank_queue.db" file and run "python init_db.py" again
+
+PROBLEM: Page not loading
+SOLUTION: Make sure app.py is running (you should see output in terminal)
+          Check the URL is exactly: http://127.0.0.1:5000/home
+
+================================================================================
+
+📁 PROJECT FILES OVERVIEW
+-------------------------
+
+app.py              - Main Flask application (START HERE)
+database.py         - Database operations
+queue_logic.py      - Queue management logic
+init_db.py          - Database setup script
+requirements.txt    - Required packages list
+
+templates/          - HTML files
+  ├── admin_login.html
+  ├── admin_dashboard.html
+  ├── customer_view.html
+  └── add_customer.html
+
+static/             - CSS and JavaScript
+  ├── style.css
+  └── script.js
+
+bank_queue.db      - Database file (created automatically)
+
+================================================================================
+
+🎓 FOR VIVA/PRESENTATION
+------------------------
+
+KEY POINTS TO REMEMBER:
+
+1. This is a Priority Queue system
+2. Three priorities: Emergency > VIP > Normal
+3. FIFO maintained within same priority
+4. Built with Flask (Python web framework)
+5. SQLite database (no installation needed)
+6. Simple login system (hardcoded credentials)
+
+PRIORITY LOGIC:
+- SQL query sorts by priority_value DESC, then created_at ASC
+- This gives Emergency first, then VIP, then Normal
+- Within each priority, earliest customer is served first
+
+DATABASE:
+- Single table: customers
+- Fields: id, name, phone, priority_type, priority_value, status, created_at
+- No ORM used - direct SQL queries
+
+================================================================================
+
+📞 NEED HELP?
+-------------
+
+If you face any issues:
+1. Check if Python is properly installed: python --version
+2. Check if Flask is installed: pip show flask
+3. Make sure you're in the correct folder in terminal
+4. Read error messages carefully - they usually tell you what's wrong
+
+================================================================================
+
+✅ QUICK START CHECKLIST
+------------------------
+
+□ Python installed
+□ VS Code installed
+□ Project folder extracted
+□ Folder opened in VS Code
+□ Terminal opened in VS Code
+□ Flask installed (pip install flask)
+□ Database initialized (python init_db.py)
+□ Application running (python app.py)
+□ Browser opened to http://127.0.0.1:5000/home
+
+================================================================================
+
+🎉 YOU'RE ALL SET!
+------------------
+
+Your Smart Bank Queue Management System is ready to use!
+
+Good luck with your project presentation! 🎓
+
+================================================================================
